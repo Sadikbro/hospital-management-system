@@ -1,0 +1,5 @@
+{
+  "source": { "include": ["src"], "includePattern": "\\.(js|jsx)$", "excludePattern": "(node_modules|\\.test\\.)" },
+  "plugins": ["plugins/markdown"],
+  "opts": { "destination": "docs", "recurse": true }
+}
