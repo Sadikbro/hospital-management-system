@@ -12,7 +12,7 @@ import Alert from '../../components/Alert';
 import StatusBadge from '../../components/StatusBadge';
 import EmptyState from '../../components/EmptyState';
 import {
-  ageFrom, formatDate, formatTime, todayISO,
+  ageFrom, formatDate, noonOf, formatTime, todayISO,
 } from '../../utils/format';
 
 const FILTERS = ['', 'CONFIRMED', 'CHECKED_IN', 'COMPLETED', 'NO_SHOW', 'CANCELLED'];
@@ -47,7 +47,7 @@ export default function SchedulePage() {
 
   return (
     <>
-      <PageHeader title="My schedule" subtitle={`Appointments for ${formatDate(`${date}T12:00:00`)}`} />
+      <PageHeader title="My schedule" subtitle={`Appointments for ${formatDate(noonOf(date))}`} />
       <Alert type={notice.type} onClose={() => setNotice({})}>{notice.text}</Alert>
       <Alert type="error">{error}</Alert>
       <div className="toolbar">

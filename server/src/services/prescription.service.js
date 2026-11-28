@@ -61,8 +61,10 @@ async function createPrescription(input, user) {
   }
   const warnings = findAllergyMatches(input.items, patient.allergies);
   if (warnings.length > 0 && !input.allergyOverrideReason) {
+    const describe = (w) => `${w.medicineName} (allergy: ${w.allergy})`;
+    const matches = warnings.map(describe);
     throw new ConflictError(
-      `Allergy warning: ${warnings.map((w) => `${w.medicineName} (allergy: ${w.allergy})`).join(', ')}`,
+      `Allergy warning: ${matches.join(', ')}`,
       { warnings },
     );
   }
