@@ -1,0 +1,8 @@
+node_modules/
+.env
+coverage/
+docs/api/
+server/docs/
+client/docs/
+client/dist/
+.DS_Store
