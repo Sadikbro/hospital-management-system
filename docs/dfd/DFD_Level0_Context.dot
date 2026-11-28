@@ -1,0 +1,26 @@
+digraph G {
+  graph [rankdir=TB, splines=true, nodesep=0.45, ranksep=2.2, fontname="Helvetica", fontsize=22, labelloc=t, label="Hospital Management System - DFD Level 0 (Context Diagram)", pad=0.4, newrank=true];
+  node [fontname="Helvetica", fontsize=12, shape=plaintext];
+  edge [fontname="Helvetica", fontsize=10, color="#333333", arrowsize=0.7];
+  Patient [shape=box, style="filled", fillcolor="#d7ecfb", color="#1e3a8a", penwidth=1.6, fontsize=13, label=<<B>Patient</B>>, width=1.6, height=0.6];
+  Reception [shape=box, style="filled", fillcolor="#d7ecfb", color="#1e3a8a", penwidth=1.6, fontsize=13, label=<<B>Receptionist</B>>, width=1.6, height=0.6];
+  Admin [shape=box, style="filled", fillcolor="#d7ecfb", color="#1e3a8a", penwidth=1.6, fontsize=13, label=<<B>Administrator</B>>, width=1.6, height=0.6];
+  Doctor [shape=box, style="filled", fillcolor="#d7ecfb", color="#1e3a8a", penwidth=1.6, fontsize=13, label=<<B>Doctor</B>>, width=1.6, height=0.6];
+  LabTech [shape=box, style="filled", fillcolor="#d7ecfb", color="#1e3a8a", penwidth=1.6, fontsize=13, label=<<B>Laboratory<BR/>Technician</B>>, width=1.6, height=0.6];
+  Billing [shape=box, style="filled", fillcolor="#d7ecfb", color="#1e3a8a", penwidth=1.6, fontsize=13, label=<<B>Billing Officer</B>>, width=1.6, height=0.6];
+  HMS [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" STYLE="rounded" BGCOLOR="#e6faf7" COLOR="#0f766e"><TR><TD ALIGN="LEFT" BGCOLOR="#bfeee8"><B>0</B></TD></TR><TR><TD WIDTH="150" HEIGHT="42"><B>Hospital<BR/>Management<BR/>System</B></TD></TR></TABLE>>];
+  {rank=same; Patient; Reception; Admin;}
+  {rank=same; Doctor; LabTech; Billing;}
+  Patient -> HMS [label=<login, contact updates,<BR/>book / reschedule / cancel>];
+  HMS -> Patient [label=<free slots, confirmation,<BR/>prescriptions, results, bills>];
+  Reception -> HMS [label=<login, patient details,<BR/>bookings, filters>];
+  HMS -> Reception [label=<Patient ID, profile,<BR/>slots, appointment lists>];
+  Admin -> HMS [label=<login, doctor details,<BR/>weekly schedule>];
+  HMS -> Admin [label=<doctor records>];
+  Doctor -> HMS [label=<login, check-in, diagnosis,<BR/>prescription, lab requests>];
+  HMS -> Doctor [label=<schedule, history,<BR/>allergy warnings, results>];
+  LabTech -> HMS [label=<login, results,<BR/>verification, rejections>];
+  HMS -> LabTech [label=<pending test queue>];
+  Billing -> HMS [label=<login, discount,<BR/>payment amount, method>];
+  HMS -> Billing [label=<bills, receipts>];
+}
