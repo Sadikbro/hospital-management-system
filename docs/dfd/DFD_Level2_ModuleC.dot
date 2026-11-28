@@ -1,0 +1,56 @@
+digraph G {
+  graph [rankdir=LR, splines=true, nodesep=0.45, ranksep=2.2, fontname="Helvetica", fontsize=22, labelloc=t, label="DFD Level 2 - Module C: Schedule, Diagnosis and Prescription (Processes 7, 8, 9)", pad=0.4, newrank=true];
+  node [fontname="Helvetica", fontsize=12, shape=plaintext];
+  edge [fontname="Helvetica", fontsize=10, color="#333333", arrowsize=0.7];
+  Doctor [shape=box, style="filled", fillcolor="#d7ecfb", color="#1e3a8a", penwidth=1.6, fontsize=13, label=<<B>Doctor</B>>, width=1.6, height=0.6];
+  {rank=same; P7_1; P7_2; P8_1; P8_2; P8_3; P8_4; P9_1; P9_2; P9_3;}
+  P7_1 [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" STYLE="rounded" BGCOLOR="#e6faf7" COLOR="#0f766e"><TR><TD ALIGN="LEFT" BGCOLOR="#bfeee8"><B>7.1</B></TD></TR><TR><TD WIDTH="150" HEIGHT="42">Filter Schedule<BR/>by Date / Status</TD></TR></TABLE>>];
+  P7_2 [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" STYLE="rounded" BGCOLOR="#e6faf7" COLOR="#0f766e"><TR><TD ALIGN="LEFT" BGCOLOR="#bfeee8"><B>7.2</B></TD></TR><TR><TD WIDTH="150" HEIGHT="42">Update Visit<BR/>Status</TD></TR></TABLE>>];
+  P8_1 [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" STYLE="rounded" BGCOLOR="#e6faf7" COLOR="#0f766e"><TR><TD ALIGN="LEFT" BGCOLOR="#bfeee8"><B>8.1</B></TD></TR><TR><TD WIDTH="150" HEIGHT="42">Load Medical<BR/>History</TD></TR></TABLE>>];
+  P8_2 [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" STYLE="rounded" BGCOLOR="#e6faf7" COLOR="#0f766e"><TR><TD ALIGN="LEFT" BGCOLOR="#bfeee8"><B>8.2</B></TD></TR><TR><TD WIDTH="150" HEIGHT="42">Validate Vitals<BR/>and Fields</TD></TR></TABLE>>];
+  P8_3 [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" STYLE="rounded" BGCOLOR="#e6faf7" COLOR="#0f766e"><TR><TD ALIGN="LEFT" BGCOLOR="#bfeee8"><B>8.3</B></TD></TR><TR><TD WIDTH="150" HEIGHT="42">Save Diagnosis,<BR/>Complete Visit</TD></TR></TABLE>>];
+  P8_4 [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" STYLE="rounded" BGCOLOR="#e6faf7" COLOR="#0f766e"><TR><TD ALIGN="LEFT" BGCOLOR="#bfeee8"><B>8.4</B></TD></TR><TR><TD WIDTH="150" HEIGHT="42">Edit or Amend<BR/>(24-hour rule)</TD></TR></TABLE>>];
+  P9_1 [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" STYLE="rounded" BGCOLOR="#e6faf7" COLOR="#0f766e"><TR><TD ALIGN="LEFT" BGCOLOR="#bfeee8"><B>9.1</B></TD></TR><TR><TD WIDTH="150" HEIGHT="42">Check Allergies</TD></TR></TABLE>>];
+  P9_2 [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" STYLE="rounded" BGCOLOR="#e6faf7" COLOR="#0f766e"><TR><TD ALIGN="LEFT" BGCOLOR="#bfeee8"><B>9.2</B></TD></TR><TR><TD WIDTH="150" HEIGHT="42">Save Prescription</TD></TR></TABLE>>];
+  P9_3 [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" STYLE="rounded" BGCOLOR="#e6faf7" COLOR="#0f766e"><TR><TD ALIGN="LEFT" BGCOLOR="#bfeee8"><B>9.3</B></TD></TR><TR><TD WIDTH="150" HEIGHT="42">Print / Cancel<BR/>Prescription</TD></TR></TABLE>>];
+  D2 [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#555555"><TR><TD BGCOLOR="#d1d5db" WIDTH="28"><B>D2</B></TD><TD BGCOLOR="#eef2f7" WIDTH="150">Patient File</TD></TR></TABLE>>];
+  D4 [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#555555"><TR><TD BGCOLOR="#d1d5db" WIDTH="28"><B>D4</B></TD><TD BGCOLOR="#eef2f7" WIDTH="150">Appointment File</TD></TR></TABLE>>];
+  D5 [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#555555"><TR><TD BGCOLOR="#d1d5db" WIDTH="28"><B>D5</B></TD><TD BGCOLOR="#eef2f7" WIDTH="150">Diagnosis File</TD></TR></TABLE>>];
+  D6 [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#555555"><TR><TD BGCOLOR="#d1d5db" WIDTH="28"><B>D6</B></TD><TD BGCOLOR="#eef2f7" WIDTH="150">Prescription and<BR/>Medicine File</TD></TR></TABLE>>];
+  D7 [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#555555"><TR><TD BGCOLOR="#d1d5db" WIDTH="28"><B>D7</B></TD><TD BGCOLOR="#eef2f7" WIDTH="150">Lab Test and<BR/>Result File</TD></TR></TABLE>>];
+  D9 [label=<<TABLE BORDER="1" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6" COLOR="#555555"><TR><TD BGCOLOR="#d1d5db" WIDTH="28"><B>D9</B></TD><TD BGCOLOR="#eef2f7" WIDTH="150">Audit Log</TD></TR></TABLE>>];
+  {rank=same; D2; D4; D5; D6; D7; D9;}
+  Doctor -> P7_1 [label="date, status"];
+  D4 -> P7_1 [label="appointments"];
+  D2 -> P7_1 [label="patient name, allergies"];
+  P7_1 -> Doctor [label="ordered schedule"];
+  Doctor -> P7_2 [label="check-in / no-show"];
+  P7_2 -> D4 [label="new status"];
+  P7_2 -> D9 [label="status change"];
+  Doctor -> P8_1 [label="checked-in patient"];
+  D5 -> P8_1 [label="past diagnoses"];
+  D6 -> P8_1 [label="past prescriptions"];
+  D7 -> P8_1 [label="verified results"];
+  P8_1 -> Doctor [label="history"];
+  Doctor -> P8_2 [label="complaint, vitals, diagnosis"];
+  P8_2 -> Doctor [label="field errors"];
+  P8_2 -> P8_3 [label="valid diagnosis", constraint=false];
+  P8_3 -> D5 [label="diagnosis + vitals"];
+  P8_3 -> D4 [label="status Completed"];
+  P8_3 -> D9 [label="CREATE entry"];
+  Doctor -> P8_4 [label="changes, reason"];
+  D5 -> P8_4 [label="original"];
+  P8_4 -> D5 [label="update or amendment"];
+  P8_4 -> D9 [label="UPDATE / AMEND"];
+  Doctor -> P9_1 [label="medicine lines"];
+  D2 -> P9_1 [label="allergies"];
+  D6 -> P9_1 [label="medicine catalogue"];
+  P9_1 -> Doctor [label="allergy warning"];
+  P9_1 -> P9_2 [label=<checked lines,<BR/>override reason>, constraint=false];
+  P9_2 -> D6 [label="prescription"];
+  P9_2 -> D9 [label="CREATE entry"];
+  Doctor -> P9_3 [label="print / cancel reason"];
+  D6 -> P9_3 [label="prescription"];
+  P9_3 -> Doctor [label="printable Rx (PDF)"];
+  P9_3 -> D6 [label="status Cancelled"];
+}
