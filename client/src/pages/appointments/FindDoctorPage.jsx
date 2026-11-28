@@ -13,7 +13,9 @@ import Alert from '../../components/Alert';
 import SlotPicker from './SlotPicker';
 import PatientPicker from './PatientPicker';
 import { availabilitySummary } from '../doctors/DoctorsAdminPage';
-import { formatDate, formatMoney, todayISO } from '../../utils/format';
+import {
+  formatDate, formatMoney, noonOf, todayISO,
+} from '../../utils/format';
 
 /**
  * @returns {JSX.Element} Find doctor and book page.
@@ -92,7 +94,7 @@ export default function FindDoctorPage() {
                     <input id="reason" value={reason} onChange={(e) => setReason(e.target.value)} placeholder="e.g. Fever for 3 days" />
                   </div>
                   <button type="button" className="btn btn-primary" onClick={book}>
-                    {`Book ${formatDate(`${date}T12:00:00`)} at ${slot}`}
+                    {`Book ${formatDate(noonOf(date))} at ${slot}`}
                   </button>
                 </div>
               )}

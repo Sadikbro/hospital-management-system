@@ -14,7 +14,9 @@ import Modal from '../../components/Modal';
 import StatusBadge from '../../components/StatusBadge';
 import EmptyState from '../../components/EmptyState';
 import SlotPicker from './SlotPicker';
-import { formatDate, formatTime, todayISO } from '../../utils/format';
+import {
+  formatDate, formatTime, noonOf, todayISO,
+} from '../../utils/format';
 
 const STATUSES = ['', 'CONFIRMED', 'CHECKED_IN', 'COMPLETED', 'CANCELLED', 'NO_SHOW'];
 const OPEN = ['REQUESTED', 'CONFIRMED'];
@@ -51,7 +53,8 @@ export default function AppointmentsPage() {
         setNotice({ type: 'success', text: `Appointment ${action.appt.appointmentNo} cancelled. The slot is free again.` });
       } else {
         await appointmentApi.reschedule(action.appt._id, { date: newDate, time: newSlot });
-        setNotice({ type: 'success', text: `Appointment ${action.appt.appointmentNo} moved to ${formatDate(`${newDate}T12:00:00`)} at ${newSlot}.` });
+        const newDay = formatDate(noonOf(newDate));
+        setNotice({ type: 'success', text: `Appointment ${action.appt.appointmentNo} moved to ${newDay} at ${newSlot}.` });
       }
       close();
       reload();

@@ -10,13 +10,15 @@ import PageHeader from '../components/PageHeader';
 import Alert from '../components/Alert';
 import { formatDate, ROLE_LABELS } from '../utils/format';
 
+const REGISTERED_PATIENTS = 'Registered patients';
+
 const CARDS = {
-  admin: [['doctors', 'Active doctors', '/admin/doctors'], ['patients', 'Registered patients', '/patients'], ['todayAppointments', 'Appointments today', null]],
-  receptionist: [['todayAppointments', 'Appointments today', '/appointments'], ['patients', 'Registered patients', '/patients'], ['doctors', 'Doctors on staff', '/doctors']],
+  admin: [['doctors', 'Active doctors', '/admin/doctors'], ['patients', REGISTERED_PATIENTS, '/patients'], ['todayAppointments', 'Appointments today', null]],
+  receptionist: [['todayAppointments', 'Appointments today', '/appointments'], ['patients', REGISTERED_PATIENTS, '/patients'], ['doctors', 'Doctors on staff', '/doctors']],
   doctor: [['todayAppointments', 'My patients today', '/schedule'], ['pendingLabs', 'Lab tests in progress', '/lab-results']],
   patient: [['upcoming', 'Upcoming appointments', '/appointments'], ['doctors', 'Doctors you can book', '/doctors']],
   labtech: [['pendingLabs', 'Tests waiting in queue', '/lab']],
-  billing: [['unpaidBills', 'Unpaid or partly paid bills', '/billing'], ['patients', 'Registered patients', '/billing']],
+  billing: [['unpaidBills', 'Unpaid or partly paid bills', '/billing'], ['patients', REGISTERED_PATIENTS, '/billing']],
 };
 
 /**

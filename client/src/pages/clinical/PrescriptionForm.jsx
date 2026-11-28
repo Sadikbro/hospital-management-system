@@ -12,6 +12,18 @@ const EMPTY_LINE = {
   medicineName: '', strength: '', form: '', dose: '1 tablet', frequency: '3 times daily', durationDays: 5, instructions: 'After meals',
 };
 
+let lineCounter = 0;
+
+/**
+ * Makes an empty medicine line with its own ID, so React keeps the right
+ * inputs together when a line in the middle is removed.
+ * @returns {object} A new line.
+ */
+function newLine() {
+  lineCounter += 1;
+  return { ...EMPTY_LINE, lineId: lineCounter };
+}
+
 /**
  * Checks each medicine line.
  * @param {object[]} items - Lines.
@@ -32,7 +44,7 @@ export function validateItems(items) {
  * @returns {JSX.Element} Form.
  */
 export default function PrescriptionForm({ diagnosisId, allergies = [], onSaved }) {
-  const [items, setItems] = useState([{ ...EMPTY_LINE }]);
+  const [items, setItems] = useState(() => [newLine()]);
   const [advice, setAdvice] = useState('');
   const [error, setError] = useState('');
   const [warning, setWarning] = useState('');
@@ -61,7 +73,9 @@ export default function PrescriptionForm({ diagnosisId, allergies = [], onSaved 
     try {
       const res = await prescriptionApi.create({
         diagnosisId,
-        items: items.map((i) => ({ ...i, durationDays: Number(i.durationDays) })),
+        items: items.map(({ lineId, ...line }) => ({
+          ...line, durationDays: Number(line.durationDays),
+        })),
         advice,
         allergyOverrideReason: override.trim(),
       });
@@ -106,8 +120,7 @@ export default function PrescriptionForm({ diagnosisId, allergies = [], onSaved 
         </thead>
         <tbody>
           {items.map((line, i) => (
-            // eslint-disable-next-line react/no-array-index-key
-            <tr key={i}>
+            <tr key={line.lineId}>
               <td><input aria-label={`Medicine ${i + 1}`} list="medicine-list" value={line.medicineName} onChange={(e) => setLine(i, 'medicineName', e.target.value)} /></td>
               <td><input aria-label="Strength" value={line.strength} onChange={(e) => setLine(i, 'strength', e.target.value)} /></td>
               <td><input aria-label="Dose" value={line.dose} onChange={(e) => setLine(i, 'dose', e.target.value)} /></td>
@@ -119,7 +132,7 @@ export default function PrescriptionForm({ diagnosisId, allergies = [], onSaved 
           ))}
         </tbody>
       </table>
-      <button type="button" className="btn btn-small" onClick={() => setItems([...items, { ...EMPTY_LINE }])}>+ Add medicine</button>
+      <button type="button" className="btn btn-small" onClick={() => setItems([...items, newLine()])}>+ Add medicine</button>
       <div className="field">
         <label htmlFor="advice">Advice</label>
         <input id="advice" value={advice} onChange={(e) => setAdvice(e.target.value)} placeholder="e.g. Drink plenty of water" />

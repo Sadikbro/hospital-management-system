@@ -25,6 +25,16 @@ export function todayISO(now = new Date()) {
 }
 
 /**
+ * Turns a YYYY-MM-DD date into midday of that day, so formatting it never
+ * slips to the previous or next day because of the time zone.
+ * @param {string} isoDate - Date as YYYY-MM-DD.
+ * @returns {string} The same date at 12:00.
+ */
+export function noonOf(isoDate) {
+  return `${isoDate}T12:00:00`;
+}
+
+/**
  * Formats an instant as a date, for example "28 Nov 2026".
  * @param {string|Date} value - Date.
  * @returns {string} Formatted date, or a dash.

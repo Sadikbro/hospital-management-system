@@ -34,3 +34,23 @@ test('shows the allergy warning returned by the server', async () => {
   expect(await screen.findByText(/allergy warning/i)).toBeInTheDocument();
   expect(screen.getByLabelText(/override reason/i)).toBeInTheDocument();
 });
+
+test('removing a middle line keeps the other lines and sends no line IDs', async () => {
+  prescriptionApi.create.mockReset();
+  prescriptionApi.create.mockResolvedValue({ prescription: { _id: 'p1' } });
+  const onSaved = jest.fn();
+  render(<PrescriptionForm diagnosisId="d1" onSaved={onSaved} />);
+  const add = screen.getByRole('button', { name: /add medicine/i });
+  await userEvent.click(add);
+  await userEvent.click(add);
+  await userEvent.type(screen.getByLabelText('Medicine 1'), 'Paracetamol');
+  await userEvent.type(screen.getByLabelText('Medicine 2'), 'Omeprazole');
+  await userEvent.type(screen.getByLabelText('Medicine 3'), 'Cetirizine');
+  await userEvent.click(screen.getAllByRole('button', { name: /remove line/i })[1]);
+  expect(screen.getByLabelText('Medicine 1')).toHaveValue('Paracetamol');
+  expect(screen.getByLabelText('Medicine 2')).toHaveValue('Cetirizine');
+  await userEvent.click(screen.getByRole('button', { name: /save prescription/i }));
+  const sent = prescriptionApi.create.mock.calls[0][0].items;
+  expect(sent.map((i) => i.medicineName)).toEqual(['Paracetamol', 'Cetirizine']);
+  expect(sent[0]).not.toHaveProperty('lineId');
+});
